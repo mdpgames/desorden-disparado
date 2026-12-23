@@ -72,6 +72,7 @@ const SOUNDS = {
     marimba(SCALE[Math.min(streak - 1, 6)] / 2, 0.02, 0.16);
   },
   caer: (n) => { for (let i = 0; i < Math.min(n, 8); i++) marimba(SCALE[8 - i], 0.22 + i * 0.055, 0.15); },
+  piso: (n) => { if (n < 10) tone(190 + n * 12, { dur: 0.07, vol: 0.16, to: 95 }); },
   techo: () => { tone(120, { dur: 0.3, vol: 0.42, type: 'triangle', to: 62 }); hiss({ at: 0.12, dur: 0.16, vol: 0.45, freq: 320 }); },
   crique: () => { for (let i = 0; i < 5; i++) { hiss({ at: i * 0.075, dur: 0.035, vol: 0.4, freq: 2100, q: 5 }); tone(210 + i * 50, { at: i * 0.075, dur: 0.06, vol: 0.16, type: 'triangle' }); } },
   petardo: () => { hiss({ dur: 0.36, vol: 1, freq: 420, q: 0.5 }); hiss({ dur: 0.09, vol: 0.7, freq: 3000 }); tone(150, { dur: 0.32, vol: 0.5, to: 38 }); },

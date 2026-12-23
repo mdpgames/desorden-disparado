@@ -5,7 +5,7 @@ const path = require('path');
 const esbuild = require(path.join(process.argv[2], 'node_modules/esbuild'));
 const root = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
-const types = { '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };
+const types = { '.webp': 'image/webp', '.png': 'image/png', '.ttf': 'font/ttf' };
 const data = (f) => `data:${types[path.extname(f)]};base64,${fs.readFileSync(path.join(root, f)).toString('base64')}`;
 const bundle = (f) => esbuild.buildSync({ entryPoints: [path.join(root, f)], bundle: true, minify: true, format: 'iife', target: 'es2021', write: false, logLevel: 'error', define: { 'import.meta.url': '""' } }).outputFiles[0].text;
 const script = (code) => `<script>${code.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--')}</script>`;

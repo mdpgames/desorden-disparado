@@ -1,9 +1,9 @@
 // Las bolas: cada color lleva siempre el mismo ícono.
 export const BALLS = [
-  { file: 'roja', name: 'roja', tint: '#ff5a48' }, { file: 'celeste', name: 'celeste', tint: '#7fd4ff' },
-  { file: 'amarilla', name: 'amarilla', tint: '#ffd23a' }, { file: 'verde', name: 'verde', tint: '#4fd06a' },
-  { file: 'violeta', name: 'violeta', tint: '#b57bff' }, { file: 'crema', name: 'crema', tint: '#fff1d0' },
-  { file: 'comodin', name: 'Comodín', tint: '#ffffff' }, { file: 'petardo', name: 'Petardo', tint: '#ffa63a' },
+  { file: 'roja', name: 'roja', tint: '#d9483f' }, { file: 'celeste', name: 'celeste', tint: '#6fd0d3' },
+  { file: 'amarilla', name: 'amarilla', tint: '#f7cb4d' }, { file: 'verde', name: 'verde', tint: '#3f7a45' },
+  { file: 'violeta', name: 'violeta', tint: '#6a45a3' }, { file: 'crema', name: 'crema', tint: '#fff0d6' },
+  { file: 'comodin', name: 'Comodín', tint: '#ffe3a6' }, { file: 'petardo', name: 'Petardo', tint: '#f2a53a' },
 ];
 
 // La colección: cada nivel ganado ordena una cosa en su repisa.

@@ -99,6 +99,9 @@ function drawHome() {
   if (!done) prepareDay();
 }
 
+// Un toque al carpincho del inicio: se mueve como gelatina.
+document.querySelector('.mascota-inicio').onclick = (e) => { e.target.classList.remove('toque'); void e.target.offsetWidth; e.target.classList.add('toque'); sfx('pegar'); };
+
 let cardOpen = null;
 function card(...kids) {
   $('tarjeta').replaceChildren(...kids.filter(Boolean));
@@ -151,7 +154,7 @@ function nextLesson() {
 
 let S = null;
 const view = new BoardView($('tablero'), {
-  fire, swap: swapBall, bounce: () => sfx('rebotar'),
+  fire, swap: swapBall, bounce: () => sfx('rebotar'), thud: (n) => sfx('piso', n),
   low: () => { if (canPlay()) warn(TOUCH ? 'Para disparar, llevá el dedo hacia arriba y soltá.' : 'Para disparar, apuntá hacia arriba y hacé clic.'); },
 });
 
@@ -230,10 +233,13 @@ function restore(p) {
   } catch { p.current = null; save(); return false; }
 }
 
+// Un saltito cuando un número cambia.
+function bump(node) { node.classList.remove('salta'); void node.offsetWidth; node.classList.add('salta'); }
 function drawHud() {
   if (!S) return;
   const { game } = S;
   $('hudBarra').style.transform = `scaleX(${game.done})`;
+  if ($('hudPuntos').textContent !== num(S.score)) bump($('hudPuntos'));
   $('hudPuntos').textContent = num(S.score);
   for (const [id, key] of [['btnPetardo', 'petardo'], ['btnComodin', 'comodin'], ['btnCrique', 'crique']]) {
     const b = $(id);
@@ -315,7 +321,7 @@ function landed(s, r, special, points, streak) {
     const p = cellPos(r.cell, view.drop);
     view.say(`+${num(points)}`, p.x, Math.min(p.y, LINE_Y - 1));
     const cheer = many >= 22 ? '¡Leyenda!' : many >= 14 ? '¡Golazo!' : many >= 9 ? '¡De una!' : streak > 1 ? `¡Racha x${Math.min(streak, 5)}!` : '';
-    if (cheer && (many >= 9 || streak <= 5)) view.say(cheer, 4.5, 4.4, true);
+    if (cheer && (many >= 9 || streak <= 5)) view.say(cheer, 4.5, 6.8, true);
     if (many >= 6) view.feel('festeja');
   }
   if (r.lowered) setTimeout(() => { sfx('techo'); buzz([20, 40, 20]); }, 160);
@@ -361,7 +367,7 @@ function useHelp(key) {
     game.special = game.special === SPECIAL[key] ? null : SPECIAL[key];
     sfx(game.special === null ? 'cambiar' : 'cargar');
     view.slide = 1;
-    view.paint();
+    view.pop();
     if (game.special === BOMB) teach('petardo', 'El Petardo explota todas las bolas que tiene cerca. Apuntá y soltá.');
     if (game.special === WILD) teach('comodin', 'El Comodín toma el color de las bolas que toca. Tiralo contra 2 iguales.');
   }
@@ -884,7 +890,7 @@ for (const b of document.querySelectorAll('.solapas button')) b.onclick = () => 
 
 history.replaceState(null, '');
 drawHome();
-document.fonts?.load('20px "Alfa Slab One"');
+document.fonts?.load('20px "Lilita One"');
 const invited = cleanCode(new URLSearchParams(location.search).get('sala'));
 if (invited.length === 4) {
   try { history.replaceState(null, '', location.pathname); } catch { /* abierto como archivo */ }

@@ -1,5 +1,5 @@
 // Sin conexión: primero la red, y si no hay, lo último que se guardó.
-const CACHE = 'desorden-disparado-v2';
+const CACHE = 'desorden-disparado-v3';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('desorden-disparado-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

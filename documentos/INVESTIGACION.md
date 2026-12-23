@@ -2,6 +2,16 @@
 
 Lo más nuevo va arriba. [V] verificado, [M] citado de memoria o de un resumen, sin verificar.
 
+## 23/12/2026 · Reforma total del arte
+
+**¿Cómo hacer un arte suave a la vista, con personalidad y juice?** (pedido de Lutte)
+- El agrado sube sobre todo con la claridad del color (0,69) y la excitación con la saturación (0,60) (Valdez y Mehrabian, 1994, leído en resumen [M] https://pubmed.ncbi.nlm.nih.gov/7996122/) → fondo claro o medio y poco saturado, sin azul marino. La saturación queda para las bolas.
+- Lo más saturado que su entorno llama la atención, y si todo contrasta nada se destaca; se comprueba en gris (Tulleken, Gamasutra, 2015, leído en resumen [M] https://gamedeveloper.com/design/how-to-reduce-visual-confusion-in-your-game) → primero se ven las bolas, después el lanzador, después lo demás. Cada maqueta se mira en gris.
+- Se prefieren las formas curvas a las que tienen ángulos (Bar y Neta, 2006, leído en resumen [M] https://pubmed.ncbi.nlm.nih.gov/16913943/) → sin filigranas en punta ni marcos rectos.
+- El juice se suma por capas: partículas, sacudida, sonido y animación (Jonasson y Purho, "Juice it or lose it", 2012, leído en resumen [M] https://gdcvault.com/play/1016487/) → se aplica después de elegir la dirección de arte.
+- Las tres direcciones (Plastilina, Afiche, Siesta) y sus paletas: **decisión propia, sin fuente**. Lutte eligió Plastilina el 23/12/2026.
+- Qué se cambió: fondo lavanda y durazno en vez de azul marino; tres bolas claras con ícono marrón y tres oscuras con ícono crema; botones y tarjetas de plastilina; la bola se estira al volar, las vecinas tiemblan, las que explotan estallan en miguitas, las que caen rebotan en el piso, y el toldo se desenrolla. Con movimiento reducido no hay sacudida, resortes ni miguitas. Tiempos y fuerzas: **decisión propia**.
+
 ## 23/12/2026 · Diseño inicial
 
 **¿Cuáles son las reglas del género?** El tiro va recto, rebota en las paredes y se detiene al tocar otra bola o el techo; el lanzador sortea entre los colores que quedan; 3 o más iguales explotan junto con las que cuelgan; el techo baja cada varios tiros (Wikipedia, *Puzzle Bobble*, revisión del 18/11/2022 [V] https://en.wikipedia.org/w/index.php?title=Puzzle_Bobble&oldid=1122670951).

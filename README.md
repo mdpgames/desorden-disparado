@@ -32,7 +32,7 @@ Abrí http://localhost:8124/. No hace falta compilar nada. Con `?debug=1` se ven
 
 **Duelo.** No hay servidor propio. PeerJS (servicio público y gratuito) presenta a los dos navegadores y la partida va directo entre ellos. Quien crea la sala arma el nivel y decide el resultado. La bola número N es la misma para los dos mientras tengan los mismos colores en el tablero.
 
-**Convive con Combinalos** en el mismo dominio: el guardado es `desorden-disparado.v1`, el caché `desorden-disparado-v1` y las salas empiezan con `desorden-disparado-ar-v1-`.
+**Convive con Combinalos** en el mismo dominio: el guardado es `desorden-disparado.v1`, el caché `desorden-disparado-v3` y las salas empiezan con `desorden-disparado-ar-v1-`.
 
 ## Pruebas
 
@@ -47,4 +47,4 @@ node tests/calibrar.mjs
 
 ## Licencias de terceros
 
-Alfa Slab One y Oswald: OFL (`fuentes/`). PeerJS: MIT (`src/peerjs-LICENSE.txt`).
+Lilita One y Nunito: OFL (`fuentes/`). PeerJS: MIT (`src/peerjs-LICENSE.txt`).
