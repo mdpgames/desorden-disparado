@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Desorden Disparado</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Disparales a las bolas y ordená el lío. Un clásico de puntería, bien argentino. Solo o en duelo.">
+<meta name="theme-color" content="#0b1f3f">
+<meta property="og:title" content="Desorden Disparado">
+<meta property="og:description" content="Juntá 3 bolas del mismo color y explotan. Solo o en duelo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mdpgames.github.io/desorden-disparado/">
+<meta property="og:image" content="https://mdpgames.github.io/desorden-disparado/arte/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="arte/icono-192.png">
+<link rel="apple-touch-icon" href="arte/icono-192.png">
+<link rel="preload" href="fuentes/alfa-slab-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<link rel="modulepreload" href="src/main.js">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M7 4.5v15M17 4.5v15"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></symbol>
+  <symbol id="i-deshacer" viewBox="0 0 24 24"><path d="M8.500 4.500 4 9l4.500 4.500M4.500 9H14a5.500 5.500 0 0 1 0 11H9"/></symbol>
+  <symbol id="i-ranking" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3.500c0 3 1.500 4.500 4 5M17 6h3.500c0 3-1.500 4.500-4 5M12 14v4M8 20.500h8"/></symbol>
+  <symbol id="i-opciones" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></symbol>
+  <symbol id="i-coleccion" viewBox="0 0 24 24"><rect x="4" y="3.500" width="7" height="9" rx="1.500"/><rect x="13.500" y="3.500" width="7" height="9" rx="1.500"/><path d="M4 16.500h16.500M4 20.500h16.500"/></symbol>
+  <symbol id="i-volver" viewBox="0 0 24 24"><path d="M15 4.500 7.500 12l7.500 7.500"/></symbol>
+  <symbol id="i-listo" viewBox="0 0 24 24"><path d="m4.500 12.500 5 5 10-11"/></symbol>
+</defs></svg>
+
+<div id="app">
+  <section id="inicio" class="pantalla">
+    <button class="perfil" id="btnPerfil"><img alt="" class="avatar"><span></span></button>
+    <h1><img src="arte/logo.webp" alt="Desorden Disparado" width="900" height="576"></h1>
+    <img class="mascota-inicio" src="arte/mascota/apunta.webp" alt="">
+    <div class="menu">
+      <p class="aviso" role="status"></p>
+      <button class="boton rojo grande" id="btnJugar"><b>JUGAR</b><small></small></button>
+      <div class="fila">
+        <button class="boton azul" id="btnDuelo">Duelo</button>
+        <button class="boton crema" id="btnDia"><span>Nivel del día</span></button>
+      </div>
+      <nav class="fila iconos">
+        <button class="boton crema chico" id="btnColeccion"><svg><use href="#i-coleccion"/></svg>Colección</button>
+        <button class="boton crema chico" id="btnRanking"><svg><use href="#i-ranking"/></svg>Ranking</button>
+        <button class="boton crema chico" id="btnOpciones"><svg><use href="#i-opciones"/></svg>Opciones</button>
+      </nav>
+    </div>
+  </section>
+
+  <section id="juego" class="pantalla" hidden>
+    <header class="hud">
+      <button class="boton crema redondo" id="btnPausa" aria-label="Pausa"><svg><use href="#i-pausa"/></svg></button>
+      <div class="avance"><strong id="hudTitulo"></strong><div class="barra"><i id="hudBarra"></i></div></div>
+      <output id="hudPuntos" aria-label="Puntos">0</output>
+    </header>
+    <div class="versus" id="versus" hidden>
+      <div class="lado mio"><img alt="" class="avatar"><div class="barra"><i></i></div></div>
+      <div class="lado rival"><div class="barra"><i></i></div><img alt="" class="avatar"></div>
+    </div>
+    <div class="mesa"><canvas id="tablero" tabindex="0" aria-label="Tablero. Flechas para apuntar, Espacio para disparar, C para cambiar la bola."></canvas></div>
+    <p class="aviso" role="status"></p>
+    <footer class="ayudas">
+      <button class="boton ayuda" id="btnPetardo"><img src="arte/bolas/petardo.webp" alt="">Petardo<em></em></button>
+      <button class="boton ayuda" id="btnComodin"><img src="arte/bolas/comodin.webp" alt="">Comodín<em></em></button>
+      <button class="boton ayuda" id="btnCrique"><img src="arte/piezas/crique.webp" alt="">Crique<em></em></button>
+    </footer>
+  </section>
+
+  <section id="duelo" class="pantalla panel" hidden>
+    <header class="titulo"><button class="boton crema redondo" data-volver aria-label="Volver"><svg><use href="#i-volver"/></svg></button><h2>Duelo</h2></header>
+    <div class="cuerpo centro">
+      <img class="mascota" src="arte/mascota/duelo.webp" alt="">
+      <div id="dueloElegir">
+        <p>Los dos juegan el mismo nivel, con las mismas bolas. Gana quien limpia primero.</p>
+        <button class="boton rojo grande" id="btnCrear"><b>CREAR SALA</b></button>
+        <form id="formSala"><label for="codigo">¿Te pasaron un código?</label>
+          <div class="fila"><input id="codigo" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><button class="boton azul">Entrar</button></div></form>
+      </div>
+      <div id="dueloEspera" hidden>
+        <p id="esperaTexto"></p>
+        <div id="esperaCodigo"></div>
+        <button class="boton rojo" id="btnLink">Mandar link</button>
+      </div>
+      </div>
+    <p class="aviso" role="alert"></p>
+  </section>
+
+  <section id="ranking" class="pantalla panel" hidden>
+    <header class="titulo"><button class="boton crema redondo" data-volver aria-label="Volver"><svg><use href="#i-volver"/></svg></button><h2>Ranking</h2></header>
+    <div class="solapas" role="tablist"><button role="tab" data-por="puntos">Puntos</button><button role="tab" data-por="duelos">Duelos ganados</button></div>
+    <div class="cuerpo"><ol id="tabla"></ol><p class="nota">Aparecen quienes juegan en este dispositivo y tus rivales de duelo.</p></div>
+  </section>
+
+  <section id="coleccion" class="pantalla panel" hidden>
+    <header class="titulo"><button class="boton crema redondo" data-volver aria-label="Volver"><svg><use href="#i-volver"/></svg></button><h2>Colección</h2><span id="cuentaColeccion"></span></header>
+    <div class="cuerpo"><div id="album"></div></div>
+  </section>
+
+  <div id="velo" hidden><div id="tarjeta" role="dialog" aria-modal="true"></div></div>
+  <div id="conteo" hidden></div>
+  <div id="girar"><svg><use href="#i-deshacer"/></svg><p>Poné el teléfono derecho para jugar.</p></div>
+  <pre id="debug" hidden></pre>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

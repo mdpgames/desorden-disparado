@@ -1,0 +1,165 @@
+@font-face { font-family: "Alfa Slab One"; src: url(fuentes/alfa-slab-one-latin.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Oswald; src: url(fuentes/oswald-latin.woff2) format("woff2"); font-weight: 200 700; font-display: swap; }
+:root { --noche: #0f2547; --celeste: #75bfe8; --oro: #ffc928; --bronce: #e0ab45; --rojo: #c42f1d; --crema: #fff6e0; --tinta: #2b1a0d; }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { background: #04142c url(arte/fondo-juego.webp) center / cover; font: 500 18px/1.35 Oswald, "Arial Narrow", sans-serif; color: var(--crema); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+#app { position: relative; height: 100%; height: 100dvh; max-width: max(420px, 62dvh); margin: 0 auto; overflow: hidden; box-shadow: 0 0 60px rgba(0, 0, 0, .55); }
+.pantalla { position: absolute; inset: 0; display: flex; flex-direction: column; padding: max(10px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }
+h1, h2, b, .boton, .avance strong, output { font-family: "Alfa Slab One", serif; font-weight: 400; }
+
+/* botones */
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+.boton { --cara: var(--crema); --canto: #c9a25c; --letra: var(--noche); position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 8px 16px 10px; border: 2.5px solid var(--noche); border-radius: 16px; background: linear-gradient(rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 52%) var(--cara); color: var(--letra); box-shadow: inset 0 -5px 0 var(--canto), 0 4px 0 rgba(6, 18, 36, .55); font-size: 17px; line-height: 1.1; transition: transform .08s, filter .15s; }
+.boton:active { transform: translateY(3px); filter: brightness(.95); }
+@media (hover: hover) { .boton:hover { filter: brightness(1.07); } }
+.boton:disabled { filter: grayscale(.8) brightness(.72); cursor: default; }
+.boton.rojo { --cara: var(--rojo); --canto: #8b1b10; --letra: #fff; border-color: var(--bronce); outline: 2.5px solid var(--noche); }
+.boton.azul { --cara: #1f5f97; --canto: #123f69; --letra: #fff; border-color: var(--celeste); outline: 2.5px solid var(--noche); }
+.boton.grande { flex-direction: column; gap: 1px; width: 100%; min-height: 76px; }
+.boton.grande b { font-size: 29px; letter-spacing: .5px; }
+.boton.grande small { font: 600 17px Oswald, sans-serif; color: #ffe9b4; }
+.boton.redondo { width: 48px; min-height: 48px; padding: 0 0 4px; flex: none; }
+.boton.chico { flex-direction: column; gap: 3px; font: 600 15px Oswald, sans-serif; padding: 8px 4px 10px; }
+.boton svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 3px solid var(--oro) !important; outline-offset: 2px; }
+.fila { display: flex; gap: 10px; }
+.fila > * { flex: 1 1 0; min-width: 0; }
+.avatar { width: 44px; height: 44px; object-fit: contain; border-radius: 50%; background: radial-gradient(#dff3fd, #75bfe8); border: 2.5px solid var(--noche); flex: none; }
+
+/* inicio */
+#inicio { background: url(arte/fondo-inicio.webp) center 60% / cover; align-items: center; }
+#inicio::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(10, 18, 44, .72)); }
+#inicio > * { position: relative; z-index: 1; }
+.perfil { align-self: flex-start; display: flex; align-items: center; gap: 8px; padding: 3px 14px 3px 3px; border-radius: 40px; background: rgba(18, 41, 74, .86); border: 2px solid var(--bronce); font-weight: 600; min-height: 48px; }
+.perfil .avatar { width: 40px; height: 40px; border: 0; }
+#inicio h1 { width: min(100%, 50dvh); line-height: 0; margin-top: 4px; }
+#inicio h1 img { width: 100%; height: auto; filter: drop-shadow(0 6px 10px rgba(10, 18, 44, .45)); animation: entrar .6s cubic-bezier(.2, 1.5, .4, 1) both; }
+.mascota-inicio { flex: 1 1 0; min-height: 0; max-width: 70%; object-fit: contain; object-position: bottom; margin-bottom: -12px; filter: drop-shadow(0 8px 6px rgba(10, 10, 30, .4)); transform-origin: bottom; animation: respirar 3.4s ease-in-out infinite; }
+.menu { width: 100%; max-width: 440px; display: grid; gap: 11px; }
+#btnDia.hecho svg { width: 20px; height: 20px; }
+
+/* juego */
+#juego { background: #04142c url(arte/fondo-juego.webp) center / 100% 122%; gap: 6px; padding-left: 8px; padding-right: 8px; }
+.hud { display: flex; align-items: center; gap: 12px; padding: 0 6px; }
+.avance { flex: 1; text-align: center; }
+.avance strong { font-size: 19px; }
+.barra { height: 10px; margin-top: 3px; border-radius: 6px; background: rgba(0, 0, 0, .45); overflow: hidden; border: 1.5px solid rgba(255, 246, 224, .35); }
+.barra i { display: block; height: 100%; width: 100%; background: linear-gradient(#ffe08a, var(--oro)); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+output { min-width: 64px; text-align: right; font-size: 21px; color: var(--oro); font-variant-numeric: tabular-nums; }
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 6px; }
+.lado { display: flex; align-items: center; gap: 6px; }
+.lado .barra { flex: 1; height: 14px; margin: 0; }
+.lado .avatar { width: 36px; height: 36px; }
+.lado.rival i { background: linear-gradient(#ff9a86, #e2402d); transform-origin: right; }
+.mesa { flex: 1; min-height: 0; position: relative; }
+#tablero { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+/* Renglón propio entre el tablero y las ayudas: nunca tapa el juego. */
+.aviso { flex: none; min-height: 42px; margin: 0 -8px 4px; padding: 0 8px; display: grid; place-content: center; text-align: center; font-size: clamp(16px, 4.7vw, 19px); font-weight: 600; line-height: 1.08; text-wrap: balance; opacity: 0; transition: opacity .2s; }
+.aviso.ver { opacity: 1; }
+/* Franja amarilla: letras blancas con borde azul noche para que se lean (14:1 contra el blanco). */
+.aviso.franja { background: #f2b100; color: #fff; font-size: clamp(16px, 4.6vw, 18px); font-weight: 700; letter-spacing: .3px; -webkit-text-stroke: 4px var(--noche); paint-order: stroke fill; }
+#inicio .aviso { position: absolute; left: -12px; right: -12px; bottom: 100%; margin: 0 0 8px; pointer-events: none; }
+.panel .aviso { margin: 0 -12px; }
+.ayudas { display: flex; gap: 9px; padding: 0 4px; }
+.ayuda { flex: 1; flex-direction: column; gap: 2px; font: 600 16px Oswald, sans-serif; min-height: 62px; padding: 6px 4px 10px; }
+.ayuda img { height: 30px; width: 38px; object-fit: contain; }
+.ayuda.cargada { --cara: #ffe08a; border-color: var(--oro); outline: 2.5px solid var(--noche); transform: translateY(2px); }
+.boton[aria-disabled=true] { filter: grayscale(.8) brightness(.72); }
+.ayuda em { position: absolute; top: -8px; right: -4px; min-width: 26px; height: 26px; padding: 0 5px; border-radius: 13px; background: var(--rojo); color: #fff; border: 2px solid var(--crema); font: 700 15px/21px Oswald, sans-serif; }
+
+/* paneles */
+.panel { background: linear-gradient(rgba(5, 18, 44, .82), rgba(5, 18, 44, .92)), url(arte/fondo-inicio.webp) center / cover; gap: 12px; }
+.titulo { display: flex; align-items: center; gap: 14px; }
+.titulo h2 { font-size: 27px; flex: 1; }
+.cuerpo { flex: 1; min-height: 0; overflow-y: auto; }
+.centro { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+.centro > div { width: 100%; max-width: 380px; display: grid; gap: 16px; }
+.centro p { font-size: 20px; text-wrap: balance; }
+.mascota { height: min(30dvh, 240px); }
+#duelo .cuerpo { overflow: hidden; }
+#duelo .mascota { flex: 0 1 min(30dvh, 240px); height: auto; min-height: 0; max-width: 100%; object-fit: contain; }
+#duelo .cuerpo > div { flex: none; }
+/* Solo las listas largas se desplazan, con barra del juego. */
+.cuerpo::-webkit-scrollbar { width: 12px; }
+.cuerpo::-webkit-scrollbar-track { background: rgba(0, 0, 0, .35); border-radius: 8px; }
+.cuerpo::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #ffe08a, var(--bronce)); border: 2px solid var(--noche); border-radius: 8px; }
+@supports not selector(::-webkit-scrollbar) { .cuerpo { scrollbar-color: var(--bronce) rgba(0, 0, 0, .35); } }
+form { display: grid; gap: 7px; margin-top: 6px; }
+input { width: 100%; min-height: 52px; padding: 4px 12px; border-radius: 14px; border: 2.5px solid var(--bronce); background: #fffaf0; color: var(--tinta); font: 600 22px Oswald, sans-serif; user-select: text; -webkit-user-select: text; }
+#codigo { text-align: center; letter-spacing: 8px; text-transform: uppercase; }
+#codigo::placeholder { color: #b9a88b; }
+#esperaCodigo { display: flex; justify-content: center; gap: 8px; }
+#esperaCodigo span { width: 58px; height: 72px; display: grid; place-items: center; font: 36px "Alfa Slab One"; color: var(--noche); background: linear-gradient(#fffdf4, #efdcb8); border-radius: 11px; box-shadow: 0 6px 0 #4a9fd0, 0 8px 0 #173a63; }
+#esperaCodigo { padding-bottom: 8px; }
+.solapas { display: flex; gap: 6px; padding: 5px; border-radius: 16px; background: rgba(0, 0, 0, .35); }
+.solapas button { flex: 1; min-height: 46px; border-radius: 12px; font-weight: 600; }
+.solapas [aria-selected=true] { background: var(--crema); color: var(--noche); }
+#tabla { list-style: none; padding: 0; display: grid; gap: 7px; }
+#tabla li { display: flex; align-items: center; gap: 11px; padding: 7px 14px 7px 8px; background: rgba(255, 246, 224, .1); border-radius: 14px; }
+#tabla li.yo { background: rgba(255, 201, 40, .24); }
+#tabla .puesto { width: 34px; text-align: center; font: 21px "Alfa Slab One"; color: var(--oro); }
+#tabla .quien { flex: 1; min-width: 0; line-height: 1.15; }
+#tabla .quien span { display: block; font-size: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tabla small { font-size: 15px; color: #c9dbe6; }
+#tabla .valor { font: 20px "Alfa Slab One"; }
+.nota { margin-top: 14px; text-align: center; font-size: 16px; color: #c9dbe6; text-wrap: balance; }
+#cuentaColeccion { font: 20px "Alfa Slab One"; color: var(--oro); }
+#album { display: grid; gap: 18px; padding: 2px 4px 20px 0; }
+.repisa h3 { display: flex; justify-content: space-between; font: 600 19px/1.2 Oswald, sans-serif; margin-bottom: 8px; }
+.repisa h3 span { color: var(--oro); }
+.estante { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; align-items: end; padding: 12px 8px 7px; border-radius: 12px 12px 0 0; background: rgba(9, 26, 58, .7); border-bottom: 11px solid #9a5a2c; box-shadow: 0 3px 0 #5d3014, 0 10px 12px rgba(0, 0, 0, .4); }
+.repisa.llena .estante { background: rgba(224, 171, 69, .28); border-color: var(--bronce); }
+.estante img { width: 100%; aspect-ratio: 1; object-fit: contain; object-position: bottom; }
+.estante .falta { filter: brightness(0) invert(1); opacity: .17; }
+.repisa p { margin-top: 9px; font-size: 16px; color: #c9dbe6; text-align: center; }
+
+/* tarjetas */
+#velo { position: absolute; inset: 0; z-index: 20; display: grid; grid-template-rows: 100%; place-items: center; overflow: hidden; padding: 0 18px; background: rgba(4, 16, 30, .72); animation: aparecer .2s; }
+#tarjeta { width: 100%; max-width: 372px; padding: 20px 20px 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; justify-items: center; text-align: center; color: var(--tinta); border-radius: 24px; background: linear-gradient(#fffaf0, #f7e6c4); border: 4px solid var(--bronce); outline: 3px solid var(--noche); box-shadow: 0 14px 40px rgba(0, 0, 0, .5); animation: entrar .35s cubic-bezier(.2, 1.4, .4, 1); }
+#tarjeta h2 { font-size: 27px; line-height: 1.1; color: var(--noche); text-wrap: balance; }
+#tarjeta p { font-size: 19px; text-wrap: balance; }
+#tarjeta > .mascota { height: min(24dvh, 190px); margin-top: -4px; }
+#tarjeta > .boton { width: 100%; }
+.total { font: 42px/1 "Alfa Slab One"; color: var(--rojo); font-variant-numeric: tabular-nums; }
+.datos { display: flex; gap: 26px; font-size: 16px; line-height: 1.2; }
+.datos b { display: block; font-size: 21px; color: var(--noche); }
+.nueva { display: flex; align-items: center; gap: 16px; text-align: left; font-size: 17px; line-height: 1.2; }
+.nueva img { width: 70px; height: 70px; object-fit: contain; animation: girar .7s .25s both; }
+.ayudita { width: 100%; }
+.ayudita img { width: 52px; height: 52px; animation: none; flex: none; }
+.nueva b { display: block; font-size: 20px; color: var(--noche); }
+.tacto { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; font-size: 20px; cursor: pointer; }
+.tacto input { appearance: none; width: 62px; min-height: 34px; height: 34px; padding: 0; border-radius: 20px; background: #a99a84; border: 2.5px solid var(--noche); position: relative; cursor: pointer; transition: background .15s; }
+.tacto input::after { content: ""; position: absolute; top: 2px; left: 3px; width: 25px; height: 25px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.tacto input:checked { background: #2f86bd; }
+.tacto input:checked::after { transform: translateX(26px); }
+.jugadores { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.jugadores button { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 2px 12px 2px 4px; border-radius: 30px; border: 2.5px solid #cbb48a; }
+.jugadores .avatar { width: 36px; height: 36px; }
+.jugadores [aria-pressed=true], .caras [aria-pressed=true] { border-color: var(--rojo); background: #fff; }
+.caras { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.caras button { aspect-ratio: 1; border: 3px solid transparent; border-radius: 16px; padding: 2px; }
+.caras img { width: 100%; height: 100%; object-fit: contain; }
+.reglas { display: grid; gap: 9px; text-align: left; font-size: 18px; padding: 0 0 0 22px; }
+.marcador { display: flex; align-items: center; justify-content: center; gap: 16px; font: 36px "Alfa Slab One"; color: var(--noche); }
+.marcador .avatar { width: 62px; height: 62px; }
+#conteo { position: absolute; inset: 0; z-index: 25; display: grid; place-content: center; justify-items: center; gap: 24px; background: rgba(4, 16, 30, .8); }
+#conteo .marcador { color: #fff; font-size: 26px; }
+#conteo .marcador div { display: grid; justify-items: center; gap: 6px; font: 600 20px Oswald; width: 120px; }
+#conteo .marcador .avatar { width: 92px; height: 92px; }
+#conteo strong { font: 110px/1 "Alfa Slab One"; color: var(--oro); -webkit-text-stroke: 4px var(--noche); animation: entrar .35s cubic-bezier(.2, 1.6, .4, 1); }
+#debug { position: absolute; left: 6px; top: 150px; opacity: .8; z-index: 30; padding: 6px 8px; font: 11px/1.35 monospace; background: rgba(0, 0, 0, .78); color: #9f9; pointer-events: none; border-radius: 6px; }
+
+#girar { display: none; position: absolute; inset: 0; z-index: 40; place-content: center; justify-items: center; gap: 12px; background: #04142c; font-size: 24px; }
+#girar svg { width: 54px; height: 54px; fill: none; stroke: var(--oro); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (orientation: landscape) and (max-height: 480px) and (pointer: coarse) { #girar { display: grid; } #app { max-width: none; } }
+
+@keyframes entrar { from { transform: scale(.7); opacity: 0; } }
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes girar { from { transform: rotateY(180deg) scale(.6); opacity: 0; } }
+@keyframes respirar { 50% { transform: scale(1.015, .985); } }
+@media (max-height: 620px) { .ayuda { flex-direction: row; min-height: 50px; gap: 5px; font-size: 15px; } .ayuda img { width: 28px; height: 26px; } #juego { gap: 3px; } .boton.grande { min-height: 60px; } .menu { gap: 8px; } #inicio h1 { width: min(80%, 44dvh); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (max-width: 340px) { .ayuda { font-size: 14px; gap: 3px; } .ayuda img { width: 25px; } }
