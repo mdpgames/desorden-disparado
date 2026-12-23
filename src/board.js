@@ -7,7 +7,7 @@ const easeOut = (t) => 1 - (1 - t) ** 3;
 const backOut = (t) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
 const SPEED = 21; // bolas por segundo
 const NEXT = { x: LAUNCH.x - 2.2, y: LAUNCH.y + 0.3, s: 0.8 };
-const BEAM = 0.5; // alto de la viga del techo
+const BEAM = 1.072; // alto de la viga del techo: el que le toca por su dibujo, sin aplastarla
 
 const load = (path) => { const i = new Image(); i.src = asset(path); return i; };
 const balls = BALLS.map(({ file }) => load(`arte/bolas/${file}.webp`));
@@ -73,7 +73,7 @@ export class BoardView {
     const { u } = this;
     this.sprites = balls.map((i) => small(i, px / this.dpr, px / this.dpr));
     const fit = (img, h) => [img, ((h * img.naturalWidth) / (img.naturalHeight || 1)) || 1, h];
-    this.beam = small(pieces.techo, (WORLD_W + 0.16) * u, (BEAM + 0.02) * u);
+    this.beam = small(pieces.techo, (WORLD_W + 0.16) * u, BEAM * u);
     this.arrow = small(...fit(pieces.flecha, 1.55 * u));
     this.base = small(pieces.base, 2.7 * u, (2.7 * u * pieces.base.naturalHeight) / (pieces.base.naturalWidth || 1) || 1);
     this.pets = Object.fromEntries(Object.entries(poses).map(([k, i]) => [k, small(...fit(i, 2.15 * u), true)]));
@@ -332,7 +332,7 @@ export class BoardView {
       c.fillStyle = '#b98a34';
       c.fillRect(x0, y + RH * u - 0.05 * u, x1 - x0, Math.max(1, 0.05 * u));
     }
-    c.drawImage(this.beam, x0 - 0.08 * u, top, wide, (BEAM + 0.02) * u);
+    c.drawImage(this.beam, x0 - 0.08 * u, top, wide, BEAM * u);
     c.fillStyle = '#e0ab45';
     const e = Math.max(2, 0.07 * u);
     c.fillRect(x0 - e, head, e, bottom - head);

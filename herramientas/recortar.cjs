@@ -57,14 +57,14 @@ function crop({ data, W, label }, own) {
 const save = (img, file) => { fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true }); return img.webp({ quality: 88 }).toFile(path.join(out, file)); };
 
 (async () => {
-  // Bolas: se toma el cuadro de cada una, se lleva a un cuadrado y se recorta en círculo.
+  // Bolas: se toma el cuadro de cada una, se recorta a un cuadrado sin estirarla y después en círculo.
   const names = ['roja', 'celeste', 'amarilla', 'verde', 'violeta', 'crema', 'comodin', 'petardo'];
   const sheet = await open('bolas', 'gris');
   const big = sheet.blobs.filter((b) => b.x1 - b.x0 > sheet.W / 9).sort((a, b) => Math.round((a.y0 - b.y0) / 200) || a.x0 - b.x0);
   if (big.length !== 8) throw new Error(`bolas: ${big.length}`);
   const mask = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><circle cx="80" cy="80" r="79.5"/></svg>');
   for (const [n, b] of big.entries()) {
-    const square = await sharp(find('bolas')).extract({ left: b.x0 + 2, top: b.y0 + 2, width: b.x1 - b.x0 - 3, height: b.y1 - b.y0 - 3 }).resize(160, 160, { fit: 'fill' }).ensureAlpha().png().toBuffer();
+    const square = await sharp(find('bolas')).extract({ left: b.x0 + 2, top: b.y0 + 2, width: b.x1 - b.x0 - 3, height: b.y1 - b.y0 - 3 }).resize(160, 160, { fit: 'cover' }).ensureAlpha().png().toBuffer();
     await save(sharp(square).composite([{ input: mask, blend: 'dest-in' }]), `bolas/${names[n]}.webp`);
   }
   // Piezas del lanzador, de arriba a abajo.

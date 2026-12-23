@@ -41,7 +41,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 #btnDia.hecho svg { width: 20px; height: 20px; }
 
 /* juego */
-#juego { background: #04142c url(arte/fondo-juego.webp) center / 100% 122%; gap: 6px; padding-left: 8px; padding-right: 8px; }
+#juego { background: #04142c url(arte/fondo-juego.webp) center / auto 122%; gap: 6px; padding-left: 8px; padding-right: 8px; }
 .hud { display: flex; align-items: center; gap: 12px; padding: 0 6px; }
 .avance { flex: 1; text-align: center; }
 .avance strong { font-size: 19px; }
